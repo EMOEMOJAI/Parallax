@@ -1,4 +1,4 @@
-FROM golang:1.27.1-alpine3.24 AS build
+FROM golang:1.27.4-alpine3.24 AS build
 # The build stage copies only agent/ and therefore has no git metadata, so the
 # build identity cannot be derived here — pass it in with
 # `docker build --build-arg AGENT_VERSION=v1.2.3`; it defaults to "docker".
@@ -8,7 +8,7 @@ COPY agent/ ./
 RUN go mod download
 RUN CGO_ENABLED=0 go build -trimpath -ldflags "-X main.version=$AGENT_VERSION" -o agent .
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache \
     ca-certificates \
     iputils \
